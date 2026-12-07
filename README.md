@@ -31,9 +31,19 @@ Agentigram describes a diagram as data: boxes, arrows between them and, when the
 }
 ```
 
-This draws three boxes from left to right with labeled arrows between them, plus a dashed "Revise" arrow back to the draft.
+A host draws it like this:
 
-Diagrams use one of two layouts. In auto layout, the default, the host places every box. In manual layout the agent sets each box's position and size, draws containers around groups and routes arrows point by point. Manual layout suits architecture diagrams where grouping carries meaning.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/review-flow-dark.svg">
+  <img alt="Review flow: Draft, Review and Publish boxes from left to right, with Submit and Approved arrows forward and a dashed Revise arrow from Review back to Draft" src="images/review-flow-light.svg">
+</picture>
+
+Diagrams use one of two layouts. In auto layout, the default, the host places every box, as in the review flow above. In manual layout the agent sets each box's position and size, draws containers around groups and routes arrows point by point. Manual layout suits architecture diagrams where grouping carries meaning, like this one ([JSON](examples/order-service-architecture.json)):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/order-service-architecture-dark.svg">
+  <img alt="Order service architecture: a Clients container with a web app and an iOS app calling an API, inside a Cloud container where the API enqueues to a queue that triggers a worker, and both the API and the worker write to a database" src="images/order-service-architecture-light.svg">
+</picture>
 
 ## What's in this repo
 

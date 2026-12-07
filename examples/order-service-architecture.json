@@ -19,7 +19,7 @@
     { "from": "ios", "to": "api", "points": [{ "x": 220, "y": 202 }, { "x": 270, "y": 202 }, { "x": 270, "y": 156 }, { "x": 320, "y": 156 }] },
     { "from": "api", "to": "queue", "label": "enqueue", "points": [{ "x": 500, "y": 128 }, { "x": 550, "y": 128 }, { "x": 550, "y": 92 }, { "x": 600, "y": 92 }] },
     { "from": "queue", "to": "worker", "label": "trigger", "dashed": true },
-    { "from": "api", "to": "db", "label": "read/write", "points": [{ "x": 410, "y": 172 }, { "x": 410, "y": 312 }, { "x": 600, "y": 312 }] },
+    { "from": "api", "to": "db", "label": "read/write", "points": [{ "x": 500, "y": 160 }, { "x": 530, "y": 160 }, { "x": 530, "y": 312 }, { "x": 600, "y": 312 }] },
     { "from": "worker", "to": "db", "label": "write" }
   ]
 }
