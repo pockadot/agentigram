@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "type": "diagram",
+  "title": "Review flow",
+  "direction": "LR",
+  "nodes": [
+    { "id": "draft", "label": "Draft", "color": "purple" },
+    { "id": "review", "label": "Review", "color": "blue" },
+    { "id": "done", "label": "Publish", "color": "green" }
+  ],
+  "edges": [
+    { "from": "draft", "to": "review", "label": "Submit" },
+    { "from": "review", "to": "done", "label": "Approved" },
+    { "from": "review", "to": "draft", "label": "Revise", "dashed": true }
+  ]
+}

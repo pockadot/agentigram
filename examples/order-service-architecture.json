@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "type": "diagram",
+  "title": "Order service architecture",
+  "description": "Clients call one API, and writes fan out through a queue.",
+  "layout": "manual",
+  "nodes": [
+    { "id": "clients", "kind": "container", "label": "Clients", "x": 20, "y": 20, "width": 220, "height": 250, "border": "dashed" },
+    { "id": "cloud", "kind": "container", "label": "Cloud (us-west-2)", "x": 290, "y": 20, "width": 520, "height": 360, "border": "dashed" },
+    { "id": "web", "label": "Web app", "x": 40, "y": 70, "color": "purple" },
+    { "id": "ios", "label": "iOS app", "x": 40, "y": 170, "color": "purple" },
+    { "id": "api", "label": "API (Lambda)", "x": 320, "y": 108, "color": "blue" },
+    { "id": "queue", "label": "SQS queue", "x": 600, "y": 60, "color": "amber" },
+    { "id": "worker", "label": "Worker (Lambda)", "x": 600, "y": 170, "color": "green" },
+    { "id": "db", "label": "DynamoDB", "x": 600, "y": 280, "color": "green" }
+  ],
+  "edges": [
+    { "from": "web", "to": "api", "points": [{ "x": 220, "y": 102 }, { "x": 270, "y": 102 }, { "x": 270, "y": 128 }, { "x": 320, "y": 128 }] },
+    { "from": "ios", "to": "api", "points": [{ "x": 220, "y": 202 }, { "x": 270, "y": 202 }, { "x": 270, "y": 156 }, { "x": 320, "y": 156 }] },
+    { "from": "api", "to": "queue", "label": "enqueue", "points": [{ "x": 500, "y": 128 }, { "x": 550, "y": 128 }, { "x": 550, "y": 92 }, { "x": 600, "y": 92 }] },
+    { "from": "queue", "to": "worker", "label": "trigger", "dashed": true },
+    { "from": "api", "to": "db", "label": "read/write", "points": [{ "x": 410, "y": 172 }, { "x": 410, "y": 312 }, { "x": 600, "y": 312 }] },
+    { "from": "worker", "to": "db", "label": "write" }
+  ]
+}
